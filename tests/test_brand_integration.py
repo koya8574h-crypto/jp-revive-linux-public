@@ -104,6 +104,29 @@ class BrandIntegrationTest(unittest.TestCase):
                 wants = target / "etc/systemd/system/sddm.service.wants/jp-revive-first-seed.service"
                 self.assertEqual(wants.is_symlink(), mode == "regular")
 
+    def test_installer_leaves_full_width_for_map_and_keyboard(self):
+        # An 800px screen cannot fit the 780px map beside the steps widget.
+        archive = self.stage / "etc/calamares/oemconfig.tar.gz"
+        with tarfile.open(archive, "w:gz") as tar:
+            tar.add(self.src / "oem", arcname="lubuntu/oemconfig")
+        self.apply("minimal.standard.live")
+        with tarfile.open(archive) as tar:
+            tar.extractall(self.src / "check", filter="data")
+        for root in (self.stage, self.src / "check/lubuntu/oemconfig"):
+            brand = root / BRAND
+            with self.subTest(root=root):
+                desc = (brand / "branding.desc").read_text(encoding="utf-8")
+                self.assertIn("sidebar: qml,top", desc.splitlines())
+                panel = brand / "calamares-sidebar.qml"
+                source = ROOT / "config/branding-prototype/calamares" / panel.name
+                self.assertEqual(panel.read_bytes(), source.read_bytes())
+                self.assertIn("ViewManager.currentStepIndex", panel.read_text(encoding="utf-8"))
+                # A top bar alone still clips 7px off the right of the map.
+                qss = (brand / "stylesheet.qss").read_text(encoding="utf-8")
+                self.assertRegex(qss, r"#viewManagerStack\s*\{[^}]*margin:\s*0px -8px;")
+                self.assertRegex(qss, r"#LE_TestKeyboard\s*\{[^}]*min-width:\s*400px;")
+                self.assertRegex(qss, r"#groupSelector\s*\{[^}]*min-width:\s*160px;")
+
     def test_live_and_oem_have_independent_descriptors_and_one_slideshow(self):
         archive = self.stage/"etc/calamares/oemconfig.tar.gz"
         # Upstream pkgselect catalogs still translate existing options in other locales.

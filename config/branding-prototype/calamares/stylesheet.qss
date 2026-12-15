@@ -4,3 +4,18 @@ QWidget#mainApp {
     min-width: 800px;
     min-height: 520px;
 }
+
+/* Calamares adds 9px outside each page and another 9px inside LocalePage.
+   Reclaim 8px per side so the fixed 780px map fits at 800px. */
+QStackedWidget#viewManagerStack {
+    border: none;
+    margin: 0px -8px;
+}
+
+/* The layout switcher would otherwise leave only a few characters to type. */
+QLineEdit#LE_TestKeyboard {
+    min-width: 400px;
+}
+QComboBox#groupSelector {
+    min-width: 160px;
+}

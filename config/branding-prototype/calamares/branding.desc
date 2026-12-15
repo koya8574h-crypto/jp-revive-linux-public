@@ -3,6 +3,7 @@ componentName: jp-revive
 welcomeStyleCalamares: false
 welcomeExpandingLogo: false
 windowExpanding: fullscreen
+sidebar: qml,top
 
 strings:
     productName: JP Revive
