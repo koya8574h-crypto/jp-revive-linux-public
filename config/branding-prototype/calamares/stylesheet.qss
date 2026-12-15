@@ -1,0 +1,6 @@
+/* Keep the maximized installer resizable to the upstream small-screen size
+   after RandR changes. Scope the constraint to the Calamares top-level window. */
+QWidget#mainApp {
+    min-width: 800px;
+    min-height: 520px;
+}

@@ -1,0 +1,2 @@
+# X11セッションでim-configにFcitx5を選択させる
+run_im fcitx5

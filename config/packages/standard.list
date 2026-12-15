@@ -1,0 +1,15 @@
+# Lubuntu最小構成を基準に維持するデスクトップと基本アプリ
+lubuntu-desktop-minimal
+pcmanfm-qt
+pcmanfm-qt-l10n
+featherpad
+featherpad-l10n
+qterminal
+qterminal-l10n
+
+# 最小層から使う独自SDDMテーマのQt Quick Controls（Basicスタイル）
+qml6-module-qtquick-controls
+
+# APTの基本保護と自動更新。動作と適用範囲はVMで確認する
+ubuntu-keyring
+unattended-upgrades

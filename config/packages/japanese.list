@@ -1,0 +1,15 @@
+# 日本語表示、入力エンジン、X11の起動設定
+locales
+language-pack-ja
+fonts-noto-cjk
+im-config
+fcitx5
+fcitx5-mozc
+fcitx5-config-qt
+mozc-utils-gui
+
+# LXQtと、同梱または後から導入するQt・GTKアプリの入力
+fcitx5-frontend-qt6
+fcitx5-frontend-qt5
+fcitx5-frontend-gtk3
+fcitx5-frontend-gtk4

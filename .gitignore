@@ -1,0 +1,8 @@
+*.iso
+*.qcow2
+*.vhdx
+*.local
+*.log
+__pycache__/
+jp-revive-input-*/
+jp-revive-beta-*/

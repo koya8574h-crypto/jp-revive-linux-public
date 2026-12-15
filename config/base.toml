@@ -1,0 +1,7 @@
+[base]
+release = "26.04.1"
+codename = "resolute"
+architecture = "amd64"
+iso = "lubuntu-26.04.1-desktop-amd64.iso"
+release_url = "https://cdimage.ubuntu.com/lubuntu/releases/26.04.1/release/"
+sha256 = "a8038585420f2270845549c6f493e0ec98e68d4b2c49571cbe500a4b5fab3062"

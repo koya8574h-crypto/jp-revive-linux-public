@@ -1,0 +1,10 @@
+#!/bin/sh
+# Casperが設定したロケールを、SDDMから始まるライブセッションに渡す。
+if [ -r /etc/default/locale ]; then
+    . /etc/default/locale
+fi
+case ${LANG:-C} in
+    C|C.UTF-8|C.utf8|POSIX) LANG=ja_JP.UTF-8 ;;
+esac
+export LANG LC_ALL="$LANG"
+exec /usr/libexec/start-lubuntu-live-env "$@"

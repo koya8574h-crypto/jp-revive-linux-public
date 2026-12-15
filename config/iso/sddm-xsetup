@@ -1,0 +1,18 @@
+#!/bin/sh
+# Calamaresが保存した配列をSDDMのX11画面にも反映する。
+if [ -x /usr/share/sddm/scripts/Xsetup ]; then
+    /usr/share/sddm/scripts/Xsetup
+fi
+
+if [ -r /etc/default/keyboard ]; then
+    . /etc/default/keyboard
+    if [ -n "${XKBLAYOUT:-}" ]; then
+        model=${XKBMODEL:-pc105}
+        layout=$XKBLAYOUT
+        variant=${XKBVARIANT:-}
+        set -- -model "$model" -layout "$layout" -option ''
+        [ -z "$variant" ] || set -- "$@" -variant "$variant"
+        [ -z "${XKBOPTIONS:-}" ] || set -- "$@" -option "$XKBOPTIONS"
+        setxkbmap "$@" || logger -t jp-revive-sddm 'SDDMのXKB配列を設定できませんでした。'
+    fi
+fi

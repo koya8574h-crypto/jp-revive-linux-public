@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+config=$(dirname "$0")
+test ! -e "$config/OEM_MODE_ACTIVATED" || exit 0
+target=$(realpath -e -- "${1:?missing Calamares target}")
+test "$target" != /
+test -d "$target/etc" && test -d "$target/usr/lib/systemd/system" || exit 1
+
+unit=jp-revive-first-seed.service
+install -m 0644 "$config/$unit" "$target/usr/lib/systemd/system/$unit"
+systemctl --root="$target" enable "$unit"

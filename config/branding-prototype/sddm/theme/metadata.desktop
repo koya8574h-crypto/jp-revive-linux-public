@@ -1,0 +1,7 @@
+[SddmGreeterTheme]
+Name=JP Revive
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-API=2.0
+QtVersion=6

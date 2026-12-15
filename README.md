@@ -4,9 +4,9 @@
 
 JP Revive は、64ビットの Intel・AMD パソコンをもう一度活用するための、日本語向けの軽量な Linux® 環境です。Lubuntu 26.04.1 LTS とデスクトップ環境 LXQt をベースに、日本語表示、文字入力、キーボードの設定を導入時からまとめて使えるようにしています。
 
-**v0.1.0 Beta ｜ 日本語 ｜ amd64 ｜ 開発中**
+**v0.1.0 Beta ｜ 日本語 ｜ amd64 ｜ ビルドキット公開中**
 
-[ダウンロード](DOWNLOAD.md) ・ [既知の問題](#既知の問題) ・ [不具合を報告する](https://github.com/koya8574h-crypto/jp-revive-linux-public/issues/new)
+[**キットをダウンロード（ZIP）**](https://github.com/koya8574h-crypto/jp-revive-linux-public/releases/download/v0.1.0-beta/jp-revive-0.1.0-beta-kit.zip) ・ [照合方法](DOWNLOAD.md) ・ [作り方・インストール](INSTALL.md) ・ [更新履歴](CHANGELOG.md) ・ [ライセンス](NOTICES.md) ・ [既知の問題](#既知の問題) ・ [不具合を報告する](https://github.com/koya8574h-crypto/jp-revive-linux-public/issues/new)
 
 > [!IMPORTANT]
 > 現在の公開対象は、公式の配布元から取得した素材を使って、自分の環境でインストール用の ISO を作るためのキットです。完成済みの ISO は配布していません。日常の作業に使うパソコンへの上書きは避け、まずは空の仮想ディスクでお試しください。

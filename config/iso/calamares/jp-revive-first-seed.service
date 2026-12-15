@@ -1,0 +1,14 @@
+[Unit]
+Description=Complete offline snap seeding before the first SDDM login
+Wants=snapd.socket
+After=snapd.socket
+Before=sddm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/snap wait system seed.loaded
+ExecStartPost=/usr/bin/systemctl --no-reload disable jp-revive-first-seed.service
+TimeoutStartSec=10min
+
+[Install]
+WantedBy=sddm.service

@@ -1,0 +1,9 @@
+[packages]
+# このプロファイルから追加するRecommendsの扱い
+install_recommends = false
+# 初期段階では比較用の素のLubuntuに対する削除を保留
+remove = []
+
+[services]
+# 2GB VMの測定と機能試験後に、サービス単位で判断する
+disable = []

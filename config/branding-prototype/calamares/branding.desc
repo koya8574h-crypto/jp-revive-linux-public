@@ -1,0 +1,29 @@
+---
+componentName: jp-revive
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+windowExpanding: fullscreen
+
+strings:
+    productName: JP Revive
+    shortProductName: JP Revive
+    version: "26.04"
+    shortVersion: resolute
+    versionedName: JP Revive
+    shortVersionedName: JP Revive 26.04
+    bootloaderEntryName: "__upstream_boot_entry__"
+    supportUrl: ""
+
+images:
+    productLogo: "mark.png"
+    productIcon: "mark.png"
+    productWelcome: "welcome.png"
+
+slideshow: "show.qml"
+slideshowAPI: 1
+
+style:
+    SidebarBackground: "#102537"
+    SidebarText: "#F1F5F9"
+    SidebarTextCurrent: "#102537"
+    SidebarBackgroundCurrent: "#6ED9DA"

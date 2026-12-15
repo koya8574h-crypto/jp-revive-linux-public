@@ -1,0 +1,10 @@
+#!/bin/sh
+# systemd generator: /etc/sddm.conf is the only persistent handoff switch.
+set -eu
+[ -f /etc/sddm.conf ] || exit 0
+[ "$(cat /etc/sddm.conf)" = '[Autologin]
+Session=lubuntu-oem-environment
+User=oem' ] || exit 0
+name=75-jp-revive-oem-graphics.conf
+mkdir -p "$1/sddm.service.d"
+cp "/etc/calamares/$name" "$1/sddm.service.d/$name"
